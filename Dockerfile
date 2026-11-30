@@ -26,9 +26,10 @@ COPY --from=builder /build/node_modules ./node_modules
 COPY --from=builder /build/frontend/dist ./frontend/dist
 COPY server/ ./server/
 
-RUN mkdir -p /app/data && addgroup -g 1000 -S app && adduser -u 1000 -S app -G app && chown -R app:app /app
+# node:22-alpine 自带 UID/GID 1000 的 node 用户，直接复用（对齐飞牛 NAS 的 1000 权限）
+RUN mkdir -p /app/data && chown -R node:node /app
 
-USER app
+USER node
 EXPOSE 31688
 
 CMD ["node", "server/index.js"]
