@@ -16,22 +16,43 @@
 - `deploy/` — 预留扩展
 - `docs/` — 环境验证清单与开发计划
 
-## 飞牛 NAS 部署步骤
+## 部署方式
 
-**前置**：飞牛 NAS 已开启 Docker（飞牛应用中心安装 Docker 管理器），架构为 `aarch64`（RK3566），并已开启 SSH。
+### 方式 A：拉取公开镜像（推荐，无需源码和构建）
+
+镜像已发布到 GHCR，同时提供 `linux/amd64` 和 `linux/arm64` 双架构（飞牛 NAS 用 arm64）。别人只需一个 compose 文件即可运行。
+
+```bash
+mkdir care-binder && cd care-binder
+curl -O https://raw.githubusercontent.com/jallycn88/care-binder/main/docker-compose.published.yml
+mv docker-compose.published.yml docker-compose.yml
+mkdir data
+# 编辑 docker-compose.yml，把 APP_PASSWORD 改成你的强密码
+docker compose up -d
+```
+
+浏览器打开 `http://<机器IP>:31688`，账号 `admin` + 你设的密码。数据保存在同目录 `data/`，备份直接打包它即可。
+
+> 如果 `curl` 拉不到文件（网络原因），也可以直接在浏览器打开
+> `https://github.com/jallycn88/care-binder/raw/main/docker-compose.published.yml`
+> 下载后手动放到目录里。镜像名是 `ghcr.io/jallycn88/care-binder:latest`，也能单独 `docker pull`。
+
+### 方式 B：本地构建（源码部署）
+
+适合想改代码、或构建环境能正常访问 Docker Hub 的情况。前置：飞牛 NAS 已开启 Docker（飞牛应用中心安装 Docker 管理器），架构为 `aarch64`（RK3566），并已开启 SSH。
 
 **第一步：把代码放到 NAS 上（二选一）**
 
-- **方式 A（推荐，无需 git）**：把 `care-binder-deploy.tar.gz` 通过飞牛文件管理器上传到 `/vol1/1000/docker/`，然后 SSH 登录 NAS 解压：
+- **子选项 1（推荐，无需 git）**：把 `care-binder-deploy.tar.gz` 通过飞牛文件管理器上传到 `/vol1/1000/docker/`，然后 SSH 登录 NAS 解压：
   ```bash
   cd /vol1/1000/docker
   mkdir -p care-binder
   tar -xzf care-binder-deploy.tar.gz -C care-binder
   cd care-binder
   ```
-- **方式 B（有 git 仓库时）**：
+- **子选项 2（有 git 仓库时）**：
   ```bash
-  git clone <你的仓库地址> /vol1/1000/docker/care-binder
+  git clone https://github.com/jallycn88/care-binder.git /vol1/1000/docker/care-binder
   cd /vol1/1000/docker/care-binder
   ```
 

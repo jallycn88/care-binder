@@ -1,0 +1,15 @@
+# 公开镜像版：无需源码、无需构建，直接拉取 GHCR 镜像运行
+# 用法：新建目录，把本文件重命名为 docker-compose.yml，改好 APP_PASSWORD 后执行 docker compose up -d
+services:
+  care-binder:
+    image: ghcr.io/jallycn88/care-binder:latest
+    container_name: care-binder
+    restart: unless-stopped
+    ports:
+      - "31688:31688"
+    environment:
+      APP_USER: admin
+      APP_PASSWORD: CHANGE_ME_改成你的强密码
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data:/app/data
