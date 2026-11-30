@@ -2,6 +2,9 @@ node_modules
 frontend/node_modules
 frontend/dist
 data
+cb-demo-data
+preview-shots
+care-binder-deploy.tar.gz
 .git
 .workbuddy
 .env
