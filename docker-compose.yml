@@ -9,9 +9,8 @@ services:
     ports:
       - "31688:31688"
     environment:
-      APP_USER: ${APP_USER:-admin}
-      APP_PASSWORD: ${APP_PASSWORD:-change-me-please}
-      SESSION_SECRET: ${SESSION_SECRET:-}
+      APP_USER: admin
+      APP_PASSWORD: CHANGE_ME_改成你的强密码
       TZ: Asia/Shanghai
     volumes:
       - /vol1/1000/docker/care-binder/data:/app/data

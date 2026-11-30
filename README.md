@@ -41,16 +41,10 @@ mkdir -p /vol1/1000/docker/care-binder/data
 chown -R 1000:1000 /vol1/1000/docker/care-binder/data
 ```
 
-**第三步：设置账号密码**（**密码务必修改**，并建议设置会话密钥），创建 `.env`：
-```bash
-cat > .env << 'EOF'
-APP_USER=admin
-APP_PASSWORD=换成你的强密码
-SESSION_SECRET=换成一段随机长字符串
-EOF
-```
-- `APP_USER` 不填默认 `admin`；`SESSION_SECRET` 不填会自动生成并持久化，多实例部署才必须显式设置。
-- 密码用 12 位以上、含大小写字母+数字+符号的强密码。
+**第三步：设置账号密码**：编辑 `docker-compose.yml`，把 `APP_PASSWORD` 一行的 `CHANGE_ME_改成你的强密码` 换成你的密码即可，无需创建 `.env`。
+- `APP_USER` 默认 `admin`，可自行修改。
+- 会话签名密钥会自动生成并持久化到数据目录，无需配置。
+- 密码用 12 位以上、含大小写字母+数字+符号的强密码。改完后**不要把带真实密码的 compose 提交到公开仓库**。
 
 **第四步：构建并启动**（在 NAS 原生 arm64 构建，约 1-3 分钟）：
 ```bash
@@ -88,7 +82,7 @@ APP_USER=admin APP_PASSWORD=devpass npm start    # 启动服务 http://localhost
 ## 安全说明
 
 - 病历数据、数据库、`.env` 均已被 `.gitignore` 排除，不会进 git 仓库
-- 登录账号与密码都不硬编码，仅从环境变量读取（账号默认 `admin`，可用 `APP_USER` 自定义）
+- 登录账号与密码都在 `docker-compose.yml` 的 `environment` 中配置（账号默认 `admin`，可用 `APP_USER` 自定义），请改为自己的强密码后再部署
 - **防暴力破解**：同一 IP 连续输错 5 次密码会临时锁定 15 分钟；成功登录后计数清零
 - **密码强度**：启动时会检测弱密码（过短/纯数字/常见口令）并告警，请使用 12 位以上、含大小写字母+数字+符号的强密码
 - **会话安全**：登录有效期 7 天；会话签名密钥与登录密码解耦（自动生成并持久化到数据目录，可用 `SESSION_SECRET` 指定），降低 token 泄露风险
