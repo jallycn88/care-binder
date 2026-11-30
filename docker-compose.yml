@@ -3,7 +3,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: care-binder:1.0-arm64
     container_name: care-binder
     restart: unless-stopped
     ports:
